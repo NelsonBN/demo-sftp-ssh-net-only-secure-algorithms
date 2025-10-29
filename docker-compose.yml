@@ -1,0 +1,12 @@
+services:
+  sftp-server:
+    image: atmoz/sftp:alpine
+    container_name: sftp-server
+    restart: always
+    environment:
+      SFTP_USERS: demouser::::inbox
+    volumes:
+      - ./data/demouser/inbox:/home/demouser/inbox
+      - ./keys/key_ed25519.pub:/home/demouser/.ssh/keys/id_rsa:ro
+    ports:
+      - 2222:22
