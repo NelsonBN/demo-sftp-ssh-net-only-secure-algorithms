@@ -34,24 +34,14 @@ var connectionInfo = new ConnectionInfo(
 using var client = new SftpClient(connectionInfo);
 
 // CRITICAL SECURITY: Validate host key to prevent MITM attacks
-var expectedFingerprint = File.ReadAllText(Path.GetFullPath("keys/fingerprint.md5"));
-
+//var expectedFingerprint = File.ReadAllText(Path.GetFullPath("keys/fingerprint.md5")).Trim();
 // client.HostKeyReceived += (sender, e) =>
 // {
-// 	// // Calculate SHA256 fingerprint (same format as ssh-keygen -E sha256)
-// 	// using var sha256 = System.Security.Cryptography.SHA256.Create();
-// 	// var hash = sha256.ComputeHash(e.HostKey);
-// 	// var fingerprint = "SHA256:" + Convert.ToBase64String(hash).TrimEnd('=');
-
-// 	// Console.WriteLine($"Server fingerprint: {fingerprint}");
-// 	var fingerprint = BitConverter.ToString(e.FingerPrint).Replace("-", ":");
-// 	Console.WriteLine($"Server fingerprint: {fingerprint}");
-
-// 	if (!fingerprint.Equals(expectedFingerprint, StringComparison.OrdinalIgnoreCase))
+// 	if (!e.FingerPrintMD5.Equals(expectedFingerprint, StringComparison.OrdinalIgnoreCase))
 // 	{
 // 		Console.WriteLine($"WARNING: Host key mismatch!");
 // 		Console.WriteLine($"Expected: {expectedFingerprint}");
-// 		Console.WriteLine($"Received: {fingerprint}");
+// 		Console.WriteLine($"Received: {e.FingerPrintMD5}");
 // 		e.CanTrust = false; // Reject connection
 // 	}
 // 	else
